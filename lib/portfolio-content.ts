@@ -52,7 +52,7 @@ export function getProjectImages(project: Project): ProjectImages[] {
     .sort((first, second) => (first.sort ?? 0) - (second.sort ?? 0));
 }
 
-function formatProjectDate(value: string | null): string | null {
+export function formatProjectDate(value: string | null): string | null {
   if (!value) return null;
 
   const date = new Date(value);

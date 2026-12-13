@@ -83,20 +83,24 @@ async function CertificateCards() {
               className="relative flex aspect-[4/3] items-end overflow-hidden theme-soft p-5"
               style={{
                 backgroundImage: certificate.image_url
-                  ? `linear-gradient(180deg, transparent 48%, rgb(20 24 18 / 42%)), url("${certificate.image_url}")`
+                  ? `linear-gradient(180deg, transparent 42%, rgb(20 24 18 / 42%)), url("${certificate.image_url}")`
                   : undefined,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
             >
-              <span className="text-xs font-medium uppercase tracking-[.16em] text-white/90">
-                Certificate
-              </span>
+              {certificate.category ? (
+                <span className="rounded-full bg-white/80 px-3 py-1 text-[10px] font-medium text-[#3f4935] backdrop-blur">
+                  {certificate.category}
+                </span>
+              ) : !certificate.image_url ? (
+                <span className="text-xs theme-subtle">Certificate image unavailable</span>
+              ) : null}
             </div>
             <div className="p-5">
               <div className="flex items-start justify-between gap-4">
                 <h2 className="text-lg font-medium tracking-tight">{title}</h2>
-                <span className="theme-accent-text transition-transform group-hover:translate-x-1">
+                <span aria-hidden="true" className="theme-accent-text transition-transform group-hover:translate-x-1">
                   ↗
                 </span>
               </div>

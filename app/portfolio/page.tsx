@@ -2,7 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import ThemeShell from "@/app/components/theme-shell";
 import { getProjects } from "@/lib/database";
-import { getProjectImages, getProjectPeriod } from "@/lib/portfolio-content";
+import { formatProjectDate, getProjectImages } from "@/lib/portfolio-content";
 
 export default function PortfolioPage() {
   return (
@@ -66,6 +66,8 @@ async function ProjectCards() {
       {projects.map((project, index) => {
         const images = getProjectImages(project);
         const title = project.project_name || "Project title";
+        const projectStart = formatProjectDate(project.start_date);
+        const projectEnd = formatProjectDate(project.finished_date);
 
         return (
           <Link
@@ -102,9 +104,21 @@ async function ProjectCards() {
               <p className="mt-2 line-clamp-2 text-sm leading-6 theme-muted">
                 {project.description || "Project description"}
               </p>
-              <p className="mt-5 border-t theme-border pt-4 text-xs theme-subtle">
-                {getProjectPeriod(project) || "Date not provided"}
-              </p>
+              <div className="mt-5 flex items-center gap-2 border-t theme-border pt-4 text-[10px] font-medium uppercase tracking-[.1em] theme-subtle">
+                {projectStart || projectEnd ? (
+                  <>
+                    <span className="h-2 w-2 shrink-0 rounded-full theme-accent" />
+                    <span>{projectStart || projectEnd}</span>
+                    {projectStart && projectEnd && (
+                      <>
+                        <span aria-hidden="true" className="h-px w-4 theme-accent" />
+                        <span className="h-2 w-2 shrink-0 rounded-full border theme-border theme-surface" />
+                        <span>{projectEnd}</span>
+                      </>
+                    )}
+                  </>
+                ) : "Date not provided"}
+              </div>
             </div>
           </Link>
         );

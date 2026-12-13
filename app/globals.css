@@ -48,6 +48,29 @@
   --tertier-soft: #3a2923;
 }
 
+[data-theme="dark"] {
+  --hero-bg: #11140f;
+  --hero-fg: #f4f4ef;
+  --hero-grid: rgb(170 180 154 / 12%);
+  --hero-marquee: rgb(255 255 255 / 64%);
+}
+
+[data-theme="light"] {
+  --hero-bg: #f3f4ee;
+  --hero-fg: #22231f;
+  --hero-grid: rgb(80 90 60 / 12%);
+  --hero-marquee: rgb(34 35 31 / 20%);
+}
+
+.theme-hero {
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+}
+
+.theme-hero-text {
+  color: var(--hero-fg);
+}
+
 .theme-page {
   background-color: var(--page);
   color: var(--foreground);
@@ -60,8 +83,7 @@
   background-color: var(--page);
 }
 .theme-floating {
-  background-color: var(--floating);
-  border-color: var(--floating-border);
+  background: color-mix(in srgb, var(--page) 58%, transparent);
 }
 .theme-floating-cta {
   background-color: color-mix(in srgb, var(--surface) 65%, transparent);
