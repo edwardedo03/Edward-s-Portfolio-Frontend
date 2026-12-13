@@ -216,22 +216,26 @@ export default function Home() {
       >
         <div // ini untuk grid background
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[.12] [background-image:linear-gradient(#aab49a_1px,transparent_1px),linear-gradient(90deg,#aab49a_1px,transparent_1px)] [background-size:32px_32px]"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[.12] [background-image:linear-gradient(#aab49a_1px,transparent_1px),linear-gradient(90deg,#aab49a_1px,transparent_1px)] [background-size:32px_32px] hero-grid"
         />
 
         <div // ini untuk text marquee
-          className="absolute inset-x-0 top-[36%] -z-10 -translate-y-1/2 overflow-hidden"
+          className="absolute inset-x-0 top-[38%] -z-10 -translate-y-1/2 overflow-hidden"
           aria-hidden="true"
         >
-          <div className="hero-name-track whitespace-nowrap text-[clamp(5rem,12vw,15rem)] font-black italic [font-synthesis:style] uppercase leading-none tracking-[-.07em] text-(--hero-fg)/84">
+          <div className="hero-name-track whitespace-nowrap text-[clamp(5rem,12vw,40rem)] font-black italic [font-synthesis:style] uppercase leading-none tracking-[-.07em] text-(--hero-fg)/84">
             <span>EDWARD HUTAURUK&nbsp;&nbsp;EDWARD HUTAURUK&nbsp;&nbsp;</span>
             <span>EDWARD HUTAURUK&nbsp;&nbsp;EDWARD HUTAURUK&nbsp;&nbsp;</span>
           </div>
         </div>
 
         <div className="relative z-10 flex w-full max-w-6xl flex-1 flex-col items-center justify-center text-center">
-          <p className="absolute left-0 top-[14%] flex items-center gap-2 text-sm font-semibold uppercase tracking-[.18em] text-[#c1d6a1] sm:text-xs">
-            <span className="h-2 w-2 rounded-full bg-[#a9d48a]" />
+          <p
+            className={`absolute left-0 top-[16%] flex items-center gap-2 text-sm font-semibold uppercase tracking-[.18em] ${isDarkTheme ? "text-[#d3fb97]" : "text-[#81c31d]"} sm:text-xs`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${isDarkTheme ? "bg-[#d3fb97]" : "bg-[#81c31d]"}`}
+            />
             {isLoadingPersonalData
               ? "Loading..."
               : displayValue(
@@ -239,7 +243,7 @@ export default function Home() {
                   "Open to opportunities",
                 )}
           </p>
-          <p className="absolute right-0 top-[14%] hidden text-sm font-semibold uppercase tracking-[.14em] text-(--hero-fg)/72 md:block">
+          <p className="absolute right-0 top-[16%] hidden text-sm font-semibold uppercase tracking-[.14em] text-(--hero-fg)/72 md:block">
             [ INFORMATION SYSTEMS / AI / SOFTWARE ]
           </p>
 

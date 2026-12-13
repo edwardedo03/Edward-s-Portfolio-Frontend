@@ -71,6 +71,18 @@
   color: var(--hero-fg);
 }
 
+.hero-grid {
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 8%,
+    transparent 26%,
+    transparent 52%,
+    black 70%,
+    black 100%
+  );
+}
+
 .theme-page {
   background-color: var(--page);
   color: var(--foreground);
@@ -80,7 +92,7 @@
 }
 
 .theme-header {
-  background-color: var(--page);
+  background-color: transparent;
 }
 .theme-floating {
   background: color-mix(in srgb, var(--page) 58%, transparent);
