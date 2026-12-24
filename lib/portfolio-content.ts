@@ -1,5 +1,5 @@
 export type PersonalData = {
-  id_edward?: number | null;
+  id: string | null;
   updated_at?: string | null;
   full_name?: string | null;
   short_name?: string | null;
@@ -18,15 +18,15 @@ export type PersonalData = {
 };
 
 export type ProjectImages = {
-  id: number | null;
-  id_project: number | null;
+  id: string | null;
+  id_project: string | null;
   image_name: string | null;
   image_url: string | null;
   sort: number | null;
 };
 
 export type Project = {
-  id: number | null;
+  id: string | null;
   project_name: string | null;
   category: string | null;
   description: string | null;
@@ -37,7 +37,7 @@ export type Project = {
 };
 
 export type Certificate = {
-  id: number | null;
+  id: string | null;
   certificate_name: string | null;
   category: string | null;
   certificate_authority: string | null;

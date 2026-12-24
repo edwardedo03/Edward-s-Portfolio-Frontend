@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ThemeShell from "@/app/components/theme-shell";
 import ProjectImage from "@/app/components/project-image";
-import { getCertificates } from "@/lib/database";
+import { getCertificate } from "@/lib/database";
 import { formatCertificateDate } from "@/lib/portfolio-content";
 
 type CertificateDetailPageProps = {
@@ -35,10 +35,10 @@ async function CertificateDetails({
   const certificateId = Array.isArray(params.id) ? params.id[0] : params.id;
   if (!certificateId) notFound();
 
-  let certificates: Awaited<ReturnType<typeof getCertificates>>;
+  let certificate: Awaited<ReturnType<typeof getCertificate>>;
 
   try {
-    certificates = await getCertificates();
+    certificate = await getCertificate(certificateId);
   } catch (error) {
     console.error("Failed to fetch certificate details:", error);
     return (
@@ -53,11 +53,6 @@ async function CertificateDetails({
       </div>
     );
   }
-
-  const certificate = certificates.find(
-    (item) => String(item.id) === certificateId,
-  );
-  if (!certificate) notFound();
 
   const title = certificate.certificate_name || "Certificate title";
   const obtainedDate = formatCertificateDate(certificate.date_obtained);

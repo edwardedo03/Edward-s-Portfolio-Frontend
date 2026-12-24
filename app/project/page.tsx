@@ -72,7 +72,7 @@ async function ProjectCards() {
         return (
           <Link
             key={project.id ?? `project-${index}`}
-            href={`/portfolio/detail-portfolio?id=${encodeURIComponent(String(project.id))}`}
+            href={`/project/detail-project?id=${encodeURIComponent(String(project.id))}`}
             className="group overflow-hidden rounded-2xl border theme-border theme-surface transition duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
             <div

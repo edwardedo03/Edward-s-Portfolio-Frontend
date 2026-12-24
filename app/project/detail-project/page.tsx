@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ThemeShell from "@/app/components/theme-shell";
 import ProjectImage from "@/app/components/project-image";
-import { getProjects } from "@/lib/database";
+import { getProject } from "@/lib/database";
 import { getProjectImages, getProjectPeriod } from "@/lib/portfolio-content";
+import type { Project } from "@/lib/portfolio-content";
 
 type ProjectDetailPageProps = {
   searchParams: Promise<{ id?: string | string[] }>;
@@ -33,8 +34,17 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
   const projectId = Array.isArray(params.id) ? params.id[0] : params.id;
   if (!projectId) notFound();
 
-  const projects = await getProjects();
-  const project = projects.find((item) => String(item.id) === projectId);
+  let project: Project;
+  try {
+    project = await getProject(projectId);
+  } catch (error) {
+    console.error("Failed to fetch project details:", error);
+    return (
+      <p className="mx-auto max-w-5xl px-6 py-20 text-sm theme-muted">
+        Project belum dapat dimuat.
+      </p>
+    );
+  }
   if (!project) notFound();
 
   const images = getProjectImages(project);
@@ -47,7 +57,7 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
         {project.category || "Project"}
       </p>
       <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-[-.05em] sm:text-6xl">
+        <h1 className="max-w-3xl text-4xl font-semibold tracking-tighter sm:text-6xl">
           {title}
         </h1>
         <p className="shrink-0 text-sm theme-muted">
@@ -57,20 +67,20 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
 
       {images.length > 0 && (
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {images.slice(0, 4).map((image, index) =>
-              image.image_url ? (
-                <ProjectImage
-                  key={`${project.id}-image-${index}`}
-                  imageUrl={image.image_url}
-                  alt={image.image_name || `${title} - foto ${index + 1}`}
-                  className={`relative flex min-h-56 items-end rounded-2xl theme-soft p-5 ${index === 0 ? "aspect-[16/9] sm:col-span-2" : "aspect-[4/3]"}`}
-                >
-                  <span className="rounded-full bg-black/25 px-3 py-1.5 text-xs text-white backdrop-blur">
-                    Foto {String(index + 1).padStart(2, "0")}
-                  </span>
-                </ProjectImage>
-              ) : null,
-            )}
+          {images.slice(0, 4).map((image, index) =>
+            image.image_url ? (
+              <ProjectImage
+                key={`${project.id}-image-${index}`}
+                imageUrl={image.image_url}
+                alt={image.image_name || `${title} - foto ${index + 1}`}
+                className={`relative flex min-h-56 items-end rounded-2xl theme-soft p-5 ${index === 0 ? "aspect-video sm:col-span-2" : "aspect-4/3"}`}
+              >
+                <span className="rounded-full bg-black/25 px-3 py-1.5 text-xs text-white backdrop-blur">
+                  Foto {String(index + 1).padStart(2, "0")}
+                </span>
+              </ProjectImage>
+            ) : null,
+          )}
         </div>
       )}
 
@@ -99,7 +109,7 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
             {project.description || "Project description"}
           </p>
           <Link
-            href="/portfolio"
+            href="/project"
             className="mt-7 inline-flex items-center gap-2 text-sm font-medium theme-accent-text"
           >
             ← Kembali ke semua project

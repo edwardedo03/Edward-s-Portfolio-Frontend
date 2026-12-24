@@ -12,12 +12,14 @@ export default function ThemeShell({ currentPage, children }: ThemeShellProps) {
   const [isDarkTheme, setIsDarkTheme] = useState(false);
   const navList = [
     { name: "Home", href: "/" },
-    { name: "Projects", href: "/portfolio" },
+    { name: "Projects", href: "/project" },
     { name: "Certificates", href: "/certificate" },
   ];
 
   useEffect(() => {
-    setIsDarkTheme(window.localStorage.getItem("portfolio-theme") === "dark");
+    queueMicrotask(() =>
+      setIsDarkTheme(window.localStorage.getItem("portfolio-theme") === "dark"),
+    );
   }, []);
 
   const toggleTheme = () => {

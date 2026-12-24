@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio frontend
 
-## Getting Started
+Next.js 16.4.5 App Router and TypeScript public portfolio website.
 
-First, run the development server:
+## Run locally
+
+Install packages and set the backend URL:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
+npm run dev -- -p 3001
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`NEXT_PUBLIC_API_URL` is the backend origin and global API prefix. For local development, `http://localhost:3000/api` matches the NestJS default port and prefix. It contains only the backend URL, no credential. Keep `.env.local` out of version control.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The backend currently permits browser CORS from `http://localhost:3001`. Browser requests use the frontend's GET-only `/api/*` proxy, so the backend URL stays server-side and the browser does not call Nest directly.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Data and caching
 
-## Learn More
+The frontend reads these public NestJS GET endpoints:
 
-To learn more about Next.js, take a look at the following resources:
+- `GET /api/projects` and `GET /api/projects/:id`
+- `GET /api/certificates` and `GET /api/certificates/:id`
+- `GET /api/personal-data`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/database.ts` maps the backend's camelCase JSON and nested `images` arrays into the existing frontend data shape. Personal Data uses the last record returned by the backend's ascending ID order. Certificates use the first non-empty image by `sort` for the current card layout.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Requests use `cache: "no-store"` and a 10 second timeout. Updated data is read on the next request or client page load; there is no persistent Next.js data cache. The existing loading, error, empty, and missing-image UI remains in place.
 
-## Deploy on Vercel
+Project and certificate image URLs are returned by the backend from Supabase Storage and are used directly by the existing image components. The existing `next.config.ts` allows the current Supabase host for Next Image; portfolio images use CSS backgrounds and do not pass through Next Image optimization.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev -- -p 3001` — development server
+- `npm run lint` — ESLint
+- `npm run build` — production build

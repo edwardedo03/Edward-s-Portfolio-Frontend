@@ -27,7 +27,9 @@ export default function Home() {
   const [certificatesError, setCertificatesError] = useState(false);
 
   useEffect(() => {
-    setIsDarkTheme(window.localStorage.getItem("portfolio-theme") === "dark");
+    queueMicrotask(() =>
+      setIsDarkTheme(window.localStorage.getItem("portfolio-theme") === "dark"),
+    );
   }, []);
 
   useEffect(() => {
@@ -147,9 +149,9 @@ export default function Home() {
           <a className="transition theme-hover" href="#proyek">
             Projects
           </a>
-          <a className="transition theme-hover" href="/#sertifikat">
+          <Link className="transition theme-hover" href="/#sertifikat">
             Certificates
-          </a>
+          </Link>
         </nav>
         <div className="flex items-center gap-4">
           <button
@@ -223,9 +225,47 @@ export default function Home() {
           className="absolute inset-x-0 top-[38%] -z-10 -translate-y-1/2 overflow-hidden"
           aria-hidden="true"
         >
-          <div className="hero-name-track whitespace-nowrap text-[clamp(5rem,12vw,40rem)] font-black italic [font-synthesis:style] uppercase leading-none tracking-[-.07em] text-(--hero-fg)/84">
-            <span>EDWARD HUTAURUK&nbsp;&nbsp;EDWARD HUTAURUK&nbsp;&nbsp;</span>
-            <span>EDWARD HUTAURUK&nbsp;&nbsp;EDWARD HUTAURUK&nbsp;&nbsp;</span>
+          <div className="hero-name-track whitespace-nowrap text-[clamp(5rem,12vw,40rem)] font-black italic [font-synthesis:style] uppercase leading-none tracking-[-.07em] text-(--hero-fg)/84 select-none">
+            <span>
+              {isLoadingPersonalData
+                ? "Loading..."
+                : [
+                    displayValue(personalData?.short_name, "EDWARD"),
+                    displayValue(personalData?.family_name, "HUTAURUK"),
+                  ]
+                    .filter(Boolean)
+                    .join(" ") || "Edward"}
+              &nbsp;&nbsp;
+              {isLoadingPersonalData
+                ? "Loading..."
+                : [
+                    displayValue(personalData?.short_name, "EDWARD"),
+                    displayValue(personalData?.family_name, "HUTAURUK"),
+                  ]
+                    .filter(Boolean)
+                    .join(" ") || "Edward"}
+              &nbsp;&nbsp;
+            </span>
+            <span>
+              {isLoadingPersonalData
+                ? "Loading..."
+                : [
+                    displayValue(personalData?.short_name, "EDWARD"),
+                    displayValue(personalData?.family_name, "HUTAURUK"),
+                  ]
+                    .filter(Boolean)
+                    .join(" ") || "Edward"}
+              &nbsp;&nbsp;
+              {isLoadingPersonalData
+                ? "Loading..."
+                : [
+                    displayValue(personalData?.short_name, "EDWARD"),
+                    displayValue(personalData?.family_name, "HUTAURUK"),
+                  ]
+                    .filter(Boolean)
+                    .join(" ") || "Edward"}
+              &nbsp;&nbsp;
+            </span>
           </div>
         </div>
 
@@ -249,7 +289,16 @@ export default function Home() {
 
           <div className="absolute bottom-0 h-[min(85svh,1200px)] w-[min(86vw,460px)]">
             <Image // image di depan text
-              src="/icons/Edo%20HMSI%20no%20Bg.png"
+              src={
+                isLoadingPersonalData
+                  ? "/default_profile_picture.png"
+                  : String(
+                      displayValue(
+                        personalData?.image_path,
+                        "/default_profile_picture.png",
+                      ),
+                    )
+              }
               alt="Edward Hutauruk"
               fill
               priority
@@ -305,29 +354,51 @@ export default function Home() {
       </section>
 
       <section id="tentang" className="border-y theme-border theme-surface">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 sm:px-10 sm:py-20 md:grid-cols-[.9fr_1.1fr] md:gap-12">
+        <div className="mx-auto max-w-6xl px-6 pt-8 sm:px-10 sm:pt-12">
+          <h2 className="text-4xl font-semibold tracking-[-.04em] sm:text-5xl">
+            About Me
+          </h2>
+        </div>
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-8 sm:px-10 sm:py-12 md:grid-cols-[.9fr_1.1fr] md:gap-12">
           <div>
-            <h2 className="font-serif text-4xl font-semibold tracking-[-.04em] sm:text-5xl">
-              About
-            </h2>
-            <p className="mt-8 max-w-2xl text-base leading-8 theme-muted">
-              Tulis perkenalan singkat tentang dirimu di sini. Ceritakan hal
-              yang sedang kamu pelajari, minat profesionalmu, atau cara kamu
-              senang berkontribusi.
+            <p className="max-w-2xl text-base leading-8 theme-muted text-justify">
+              {isLoadingPersonalData
+                ? "Loading..."
+                : displayValue(personalData?.job_description, "")}
             </p>
           </div>
-          <dl className="divide-y theme-dividers self-end border-t theme-border">
+          <dl className="divide-y theme-dividers self-start border-t theme-border">
             <div className="flex items-center justify-between gap-5 py-4 text-sm">
-              <dt className="theme-muted">University</dt>
-              <dd className="text-right font-semibold">Nama Universitas</dd>
+              <dt className="theme-muted">Name</dt>
+              <dd className="text-right font-semibold">
+                {isLoadingPersonalData
+                  ? "Loading..."
+                  : displayValue(personalData?.full_name, "")}
+              </dd>
             </div>
             <div className="flex items-center justify-between gap-5 py-4 text-sm">
-              <dt className="theme-muted">Program</dt>
-              <dd className="text-right font-semibold">Nama Jurusan</dd>
+              <dt className="theme-muted">Institution</dt>
+              <dd className="text-right font-semibold">
+                {isLoadingPersonalData
+                  ? "Loading..."
+                  : displayValue(personalData?.current_institution, "")}
+              </dd>
             </div>
             <div className="flex items-center justify-between gap-5 py-4 text-sm">
-              <dt className="theme-muted">Class of</dt>
-              <dd className="text-right font-semibold">20xx</dd>
+              <dt className="theme-muted">My Area of ​​Expertise</dt>
+              <dd className="text-right font-semibold">
+                {isLoadingPersonalData
+                  ? "Loading..."
+                  : displayValue(personalData?.university_major, "")}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between gap-5 py-4 text-sm">
+              <dt className="theme-muted">Status</dt>
+              <dd className="text-right font-semibold">
+                {isLoadingPersonalData
+                  ? "Loading..."
+                  : displayValue(personalData?.current_status, "")}
+              </dd>
             </div>
           </dl>
         </div>
@@ -345,11 +416,11 @@ export default function Home() {
                 Selected Projects
               </h2>
               <p className="max-w-md text-sm leading-6 theme-muted">
-                A few projects i've worked on.
+                A few projects i&apos;ve worked on.
               </p>
             </div>
             <a
-              href="/portfolio"
+              href="/project"
               className="mb-3 px-6 py-2.5 text-sm shrink-0 items-center justify-center rounded-full theme-border transition hover:scale-105 sm:ml-0 cursor-pointer hover:-translate-y-1 shadow-lg bg-(--tertier-soft) text-(--tertier) theme-action-hover hover:text-(--border) font-medium"
               title="View all projects"
             >
@@ -398,7 +469,7 @@ export default function Home() {
                               image.image_name ||
                               `${project.project_name} - foto ${imageIndex + 1}`
                             }
-                            className="aspect-video rounded-lg theme-border theme-soft shadow-2xl cursor-pointer hover:-translate-y-1 transition duration-300"
+                            className="aspect-video rounded-lg theme-soft shadow-2xl cursor-pointer hover:-translate-y-1 transition duration-300"
                           />
                         ) : (
                           <div
@@ -436,32 +507,34 @@ export default function Home() {
                             )}
                           </>
                         ) : (
-                          "Add project dates"
+                          "No date"
                         )}
                       </div>
                       <p className="mt-4 max-w-2xl text-sm leading-7 theme-muted text-justify">
-                        {project.description || "Add a project description."}
+                        {project.description || "No description yet"}
                       </p>
                       <div className="flex gap-4">
+                        {project.github_repository_url ? (
+                          <a
+                            href={project.github_repository_url || "#"}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Open GitHub repository ${project.project_name}`}
+                            className={`mt-6 inline-flex items-center gap-3 rounded-xl px-3 py-2 transition ${isDarkTheme ? "bg-[#1f2135] theme-action-hover" : "theme-soft hover:bg-[#1f2135]!"} hover:-translate-y-1 text-(--action) hover:text-(--soft) shadow-lg`}
+                          >
+                            <Image
+                              src="/icons/github-light.png"
+                              width={20}
+                              height={20}
+                              alt=""
+                            />
+                            <p className="text-sm font-semibold">
+                              View on GitHub
+                            </p>
+                          </a>
+                        ) : null}
                         <a
-                          href={project.github_repository_url || "#"}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Open GitHub repository ${project.project_name}`}
-                          className={`mt-6 inline-flex items-center gap-3 rounded-xl px-3 py-2 transition ${isDarkTheme ? "bg-[#1f2135] theme-action-hover" : "theme-soft hover:bg-[#1f2135]!"} hover:-translate-y-1 text-(--action) hover:text-(--soft) shadow-lg`}
-                        >
-                          <Image
-                            src="/icons/github-light.png"
-                            width={20}
-                            height={20}
-                            alt=""
-                          />
-                          <p className="text-sm font-semibold">
-                            View on GitHub
-                          </p>
-                        </a>
-                        <a
-                          href={`/portfolio/detail-portfolio?id=${project.id}`}
+                          href={`/project/detail-project?id=${project.id}`}
                           aria-label={`Open project detail ${project.project_name}`}
                           className={`mt-6 inline-flex items-end gap-2 rounded-xl px-4 py-2 transition theme-border theme-action-hover hover:-translate-y-1 text-(--action) hover:text-(--soft) shadow-lg`}
                         >
@@ -491,12 +564,13 @@ export default function Home() {
                 A few courses and credentials I’ve completed.
               </p>
             </div>
-            <Link
-              href="/certificate"
-              className="mb-3 inline-flex w-fit shrink-0 items-center justify-center rounded-full border theme-border px-6 py-2.5 text-sm font-medium transition hover:-translate-y-1 hover:shadow-lg"
+            <a
+              href="/project"
+              className="mb-3 px-6 py-2.5 text-sm shrink-0 items-center justify-center rounded-full theme-border transition hover:scale-105 sm:ml-0 cursor-pointer hover:-translate-y-1 shadow-lg bg-(--tertier-soft) text-(--tertier) theme-action-hover hover:text-(--border) font-medium"
+              title="View all projects"
             >
-              View all certificates
-            </Link>
+              <b>View all certificates</b>
+            </a>
           </div>
 
           <div className="mt-5 flex flex-col gap-8">
@@ -528,7 +602,7 @@ export default function Home() {
                     <div
                       role="img"
                       aria-label={`Certificate image: ${title}`}
-                      className="flex aspect-video items-center justify-center overflow-hidden rounded-lg border theme-border theme-soft text-xs theme-subtle"
+                      className="flex aspect-video items-center justify-center overflow-hidden rounded-2xl theme-soft text-xs theme-subtle shadow-2xl cursor-pointer hover:-translate-y-1 transition duration-300"
                       style={{
                         backgroundImage: certificate.image_url
                           ? `url("${certificate.image_url}")`
@@ -552,7 +626,8 @@ export default function Home() {
                         )}
                       </div>
                       <p className="mt-3 text-xs font-medium uppercase tracking-[.12em] theme-subtle">
-                        {formatCertificateDate(certificate.date_obtained)}
+                        {formatCertificateDate(certificate.date_obtained) ||
+                          "No Date"}
                       </p>
                       <p className="mt-4 text-sm leading-7 theme-muted">
                         {certificate.certificate_authority ||
@@ -567,11 +642,7 @@ export default function Home() {
                         >
                           View credential
                         </a>
-                      ) : (
-                        <span className="mt-6 block text-xs theme-subtle">
-                          Credential link not provided
-                        </span>
-                      )}
+                      ) : null}
                     </div>
                   </article>
                 );
