@@ -8,7 +8,7 @@ import {
   type PersonalData,
   type Project,
 } from "@/lib/portfolio-content";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { getCertificates, getPersonalData, getProjects } from "@/lib/database";
 import ProjectImage from "@/app/components/project-image";
@@ -25,6 +25,11 @@ export default function Home() {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [isLoadingCertificates, setIsLoadingCertificates] = useState(true);
   const [certificatesError, setCertificatesError] = useState(false);
+  const certificatesSectionRef = useRef<HTMLElement>(null);
+  const certificatesStickyRef = useRef<HTMLDivElement>(null);
+  const certificatesContentRef = useRef<HTMLDivElement>(null);
+  const certificateViewportRef = useRef<HTMLDivElement>(null);
+  const certificateTrackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     queueMicrotask(() =>
@@ -53,6 +58,111 @@ export default function Home() {
       isMounted = false;
     };
   }, []);
+
+  useEffect(() => {
+    const section = certificatesSectionRef.current;
+    const sticky = certificatesStickyRef.current;
+    const content = certificatesContentRef.current;
+    const viewport = certificateViewportRef.current;
+    const track = certificateTrackRef.current;
+    const desktopMotion = window.matchMedia(
+      "(min-width: 768px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)",
+    );
+    if (
+      !section ||
+      !sticky ||
+      !content ||
+      !viewport ||
+      !track ||
+      isLoadingCertificates ||
+      certificatesError ||
+      certificates.length === 0
+    ) {
+      return;
+    }
+
+    const stickyTop = 0;
+    let scrollDistance = 0;
+    let frame = 0;
+
+    const reset = () => {
+      section.style.height = "";
+      section.style.minHeight = "";
+      sticky.style.position = "";
+      sticky.style.top = "";
+      sticky.style.height = "";
+      sticky.style.overflow = "";
+      sticky.style.display = "";
+      sticky.style.flexDirection = "";
+      content.style.paddingTop = "";
+      content.style.paddingBottom = "";
+      viewport.style.flex = "";
+      viewport.style.minHeight = "";
+      viewport.style.overflow = "";
+      track.style.transform = "";
+    };
+
+    const updateTrack = () => {
+      frame = 0;
+      if (!scrollDistance) return;
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      const progress = Math.max(
+        0,
+        Math.min(1, (window.scrollY - sectionTop) / scrollDistance),
+      );
+      track.style.transform = `translate3d(0, ${-scrollDistance * progress}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateTrack);
+    };
+
+    const measure = () => {
+      if (!desktopMotion.matches) {
+        scrollDistance = 0;
+        reset();
+        return;
+      }
+      const stickyHeight = window.innerHeight;
+      content.style.paddingTop = "0px";
+      content.style.paddingBottom = "0px";
+      sticky.style.position = "sticky";
+      sticky.style.top = `${stickyTop}px`;
+      sticky.style.height = `${stickyHeight}px`;
+      sticky.style.overflow = "hidden";
+      sticky.style.display = "flex";
+      sticky.style.flexDirection = "column";
+      viewport.style.flex = "1 1 0%";
+      viewport.style.minHeight = "0";
+      viewport.style.overflow = "hidden";
+      const distance = track.scrollHeight - viewport.clientHeight;
+      if (distance <= 0) {
+        scrollDistance = 0;
+        reset();
+        return;
+      }
+
+      scrollDistance = distance;
+      section.style.height = `${stickyHeight + distance}px`;
+      onScroll();
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    window.addEventListener("resize", measure);
+    desktopMotion.addEventListener("change", measure);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    measure();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      desktopMotion.removeEventListener("change", measure);
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      reset();
+    };
+  }, [certificates.length, certificatesError, isLoadingCertificates]);
 
   useEffect(() => {
     const updateNavbar = () => setIsNavbarFloating(window.scrollY > 24);
@@ -422,7 +532,7 @@ export default function Home() {
             <a
               href="/project"
               className="mb-3 px-6 py-2.5 text-sm shrink-0 items-center justify-center rounded-full theme-border transition hover:scale-105 sm:ml-0 cursor-pointer hover:-translate-y-1 shadow-lg bg-(--tertier-soft) text-(--tertier) theme-action-hover hover:text-(--border) font-medium"
-              title="View all projects"
+              title="View all certificates"
             >
               <b>View all projects</b>
             </a>
@@ -469,7 +579,7 @@ export default function Home() {
                               image.image_name ||
                               `${project.project_name} - foto ${imageIndex + 1}`
                             }
-                            className="aspect-video rounded-lg theme-soft shadow-2xl cursor-pointer hover:-translate-y-1 transition duration-300"
+                            className={`aspect-video rounded-lg theme-soft shadow-2xl cursor-pointer hover:-translate-y-1 transition duration-300 ${projectImages.length === 1 ? "col-span-2" : ""}`}
                           />
                         ) : (
                           <div
@@ -550,10 +660,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="sertifikat" className="border-y theme-border theme-surface">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div className="flex flex-col gap-3">
+      <section
+        id="sertifikat"
+        ref={certificatesSectionRef}
+        className="border-y theme-border theme-surface"
+      >
+        <div ref={certificatesStickyRef}>
+          <div
+            ref={certificatesContentRef}
+            className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-24 md:grid md:h-full md:w-full md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:grid-rows-1 md:items-center md:gap-10"
+          >
+            <div className="flex flex-col items-start justify-center gap-3 md:h-full">
               <p className="text-xs uppercase theme-accent-text">
                 Certificates
               </p>
@@ -561,93 +678,101 @@ export default function Home() {
                 Recent Certifications
               </h2>
               <p className="max-w-md text-sm leading-6 theme-muted">
-                A few courses and credentials I’ve completed.
+                A few courses and credentials I&apos;ve completed.
               </p>
-            </div>
-            <a
-              href="/project"
-              className="mb-3 px-6 py-2.5 text-sm shrink-0 items-center justify-center rounded-full theme-border transition hover:scale-105 sm:ml-0 cursor-pointer hover:-translate-y-1 shadow-lg bg-(--tertier-soft) text-(--tertier) theme-action-hover hover:text-(--border) font-medium"
-              title="View all projects"
-            >
-              <b>View all certificates</b>
-            </a>
-          </div>
-
-          <div className="mt-5 flex flex-col gap-8">
-            {isLoadingCertificates ? (
-              <p className="border-b theme-border py-7 text-sm theme-muted">
-                Loading certificates...
-              </p>
-            ) : certificatesError ? (
-              <p
-                className="border-b theme-border py-7 text-sm theme-muted"
-                role="status"
+              <a
+                href="/certificate"
+                className="mt-3 inline-flex items-center justify-center rounded-full border theme-border bg-(--tertier-soft) px-6 py-2.5 text-sm font-medium text-(--tertier) shadow-lg transition hover:-translate-y-1 hover:scale-105 hover:text-(--border) theme-action-hover"
+                title="View all certificates"
               >
-                Certificates could not be loaded.
-              </p>
-            ) : certificates.length === 0 ? (
-              <p className="border-b theme-border py-7 text-sm theme-muted">
-                No certificates to display yet.
-              </p>
-            ) : (
-              certificates.slice(0, 3).map((certificate, index) => {
-                const title =
-                  certificate.certificate_name || "Certificate title";
+                <b>View all certificates</b>
+              </a>
+            </div>
 
-                return (
-                  <article
-                    key={certificate.id ?? `certificate-${index}`}
-                    className="grid gap-6 border-t theme-border py-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start md:gap-10"
+            <div
+              ref={certificateViewportRef}
+              className="mt-8 flex flex-col md:mt-0 md:h-full md:min-h-0 md:overflow-hidden"
+            >
+              <div
+                ref={certificateTrackRef}
+                className="flex shrink-0 flex-col gap-5 py-6 px-4"
+              >
+                {isLoadingCertificates ? (
+                  <p className="border-b theme-border py-7 text-sm theme-muted">
+                    Loading certificates...
+                  </p>
+                ) : certificatesError ? (
+                  <p
+                    className="border-b theme-border py-7 text-sm theme-muted"
+                    role="status"
                   >
-                    <div
-                      role="img"
-                      aria-label={`Certificate image: ${title}`}
-                      className="flex aspect-video items-center justify-center overflow-hidden rounded-2xl theme-soft text-xs theme-subtle shadow-2xl cursor-pointer hover:-translate-y-1 transition duration-300"
-                      style={{
-                        backgroundImage: certificate.image_url
-                          ? `url("${certificate.image_url}")`
-                          : undefined,
-                        backgroundPosition: "center",
-                        backgroundSize: "cover",
-                      }}
-                    >
-                      {!certificate.image_url && "Certificate image"}
-                    </div>
+                    Certificates could not be loaded.
+                  </p>
+                ) : certificates.length === 0 ? (
+                  <p className="border-b theme-border py-7 text-sm theme-muted">
+                    No certificates to display yet.
+                  </p>
+                ) : (
+                  certificates.map((certificate, index) => {
+                    const title =
+                      certificate.certificate_name || "Certificate title";
 
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                          {title}
-                        </h3>
-                        {certificate.category && (
-                          <span className="rounded-full border theme-border px-3 py-1 text-xs theme-accent-text">
-                            {certificate.category}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-3 text-xs font-medium uppercase tracking-[.12em] theme-subtle">
-                        {formatCertificateDate(certificate.date_obtained) ||
-                          "No Date"}
-                      </p>
-                      <p className="mt-4 text-sm leading-7 theme-muted">
-                        {certificate.certificate_authority ||
-                          "Certificate authority"}
-                      </p>
-                      {certificate.credential_url ? (
-                        <a
-                          href={certificate.credential_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-6 inline-flex items-center gap-2 rounded-xl border theme-border px-4 py-2.5 text-sm font-medium theme-foreground transition hover:-translate-y-1"
+                    return (
+                      <article
+                        key={certificate.id ?? `certificate-${index}`}
+                        className="grid gap-5 rounded-2xl theme-page p-4 shadow-lg sm:p-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center md:gap-6"
+                      >
+                        <div
+                          role="img"
+                          aria-label={`Certificate image: ${title}`}
+                          className="flex aspect-video items-center justify-center overflow-hidden rounded-xl theme-soft text-xs theme-subtle"
+                          style={{
+                            backgroundImage: certificate.image_url
+                              ? `url("${certificate.image_url}")`
+                              : undefined,
+                            backgroundPosition: "center",
+                            backgroundSize: "cover",
+                          }}
                         >
-                          View credential
-                        </a>
-                      ) : null}
-                    </div>
-                  </article>
-                );
-              })
-            )}
+                          {!certificate.image_url && "Certificate image"}
+                        </div>
+
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                              {title}
+                            </h3>
+                            {certificate.category && (
+                              <span className="rounded-full border theme-border px-3 py-1 text-xs theme-accent-text">
+                                {certificate.category}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-3 text-xs font-medium uppercase tracking-[.12em] theme-subtle">
+                            {formatCertificateDate(certificate.date_obtained) ||
+                              "No Date"}
+                          </p>
+                          <p className="mt-4 text-sm leading-7 theme-muted">
+                            {certificate.certificate_authority ||
+                              "Certificate authority"}
+                          </p>
+                          {certificate.credential_url ? (
+                            <a
+                              href={certificate.credential_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="mt-6 inline-flex items-center gap-2 rounded-xl border theme-border px-4 py-2.5 text-sm font-medium theme-foreground transition hover:-translate-y-1"
+                            >
+                              View credential
+                            </a>
+                          ) : null}
+                        </div>
+                      </article>
+                    );
+                  })
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>
