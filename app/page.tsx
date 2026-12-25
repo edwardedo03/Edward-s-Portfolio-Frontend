@@ -474,7 +474,10 @@ export default function Home() {
             <p className="max-w-2xl text-base leading-8 theme-muted text-justify">
               {isLoadingPersonalData
                 ? "Loading..."
-                : displayValue(personalData?.job_description, "")}
+                : displayValue(
+                    personalData?.job_description,
+                    "Description could not be loaded.",
+                  )}
             </p>
           </div>
           <dl className="divide-y theme-dividers self-start border-t theme-border">
@@ -483,7 +486,10 @@ export default function Home() {
               <dd className="text-right font-semibold">
                 {isLoadingPersonalData
                   ? "Loading..."
-                  : displayValue(personalData?.full_name, "")}
+                  : displayValue(
+                      personalData?.full_name,
+                      "Edward Antonio Herlambang Hutauruk",
+                    )}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-5 py-4 text-sm">
@@ -491,7 +497,7 @@ export default function Home() {
               <dd className="text-right font-semibold">
                 {isLoadingPersonalData
                   ? "Loading..."
-                  : displayValue(personalData?.current_institution, "")}
+                  : displayValue(personalData?.current_institution, "-")}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-5 py-4 text-sm">
@@ -499,7 +505,7 @@ export default function Home() {
               <dd className="text-right font-semibold">
                 {isLoadingPersonalData
                   ? "Loading..."
-                  : displayValue(personalData?.university_major, "")}
+                  : displayValue(personalData?.university_major, "-")}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-5 py-4 text-sm">
@@ -507,7 +513,10 @@ export default function Home() {
               <dd className="text-right font-semibold">
                 {isLoadingPersonalData
                   ? "Loading..."
-                  : displayValue(personalData?.current_status, "")}
+                  : displayValue(
+                      personalData?.current_status,
+                      "Open to opportunities",
+                    )}
               </dd>
             </div>
           </dl>
@@ -537,7 +546,7 @@ export default function Home() {
               <b>View all projects</b>
             </a>
           </div>
-          <div className="mt-5 flex flex-col gap-8">
+          <div className="mt-5 flex flex-col">
             {isLoadingProjects ? (
               <p className="rounded-3xl border theme-border p-6 text-sm theme-muted">
                 Loading projects...
@@ -584,7 +593,7 @@ export default function Home() {
                         ) : (
                           <div
                             key={`${project.id ?? projectIndex}-photo-${imageIndex}`}
-                            className="flex aspect-video items-center justify-center rounded-lg border theme-border theme-soft text-xs theme-subtle"
+                            className="flex aspect-video items-center justify-center rounded-lg theme-soft text-xs theme-subtle shadow-lg"
                           >
                             Image unavailable
                           </div>
@@ -713,7 +722,7 @@ export default function Home() {
                     No certificates to display yet.
                   </p>
                 ) : (
-                  certificates.map((certificate, index) => {
+                  certificates.slice(0, 8).map((certificate, index) => {
                     const title =
                       certificate.certificate_name || "Certificate title";
 
@@ -722,20 +731,17 @@ export default function Home() {
                         key={certificate.id ?? `certificate-${index}`}
                         className="grid gap-5 rounded-2xl theme-page p-4 shadow-lg sm:p-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center md:gap-6"
                       >
-                        <div
-                          role="img"
-                          aria-label={`Certificate image: ${title}`}
-                          className="flex aspect-video items-center justify-center overflow-hidden rounded-xl theme-soft text-xs theme-subtle"
-                          style={{
-                            backgroundImage: certificate.image_url
-                              ? `url("${certificate.image_url}")`
-                              : undefined,
-                            backgroundPosition: "center",
-                            backgroundSize: "cover",
-                          }}
-                        >
-                          {!certificate.image_url && "Certificate image"}
-                        </div>
+                        {certificate.image_url ? (
+                          <ProjectImage
+                            imageUrl={certificate.image_url}
+                            alt={`Certificate image: ${title}`}
+                            className="aspect-video rounded-xl theme-soft shadow-lg transition duration-300 hover:-translate-y-1 cursor-pointer"
+                          />
+                        ) : (
+                          <div className="flex aspect-video items-center justify-center rounded-xl theme-soft text-xs theme-subtle shadow-lg">
+                            Certificate image unavailable
+                          </div>
+                        )}
 
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
