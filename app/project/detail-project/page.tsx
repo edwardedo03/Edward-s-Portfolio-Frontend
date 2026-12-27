@@ -53,9 +53,13 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
 
   return (
     <article className="mx-auto max-w-5xl px-6 pb-20 pt-8 sm:px-10 sm:pb-28">
-      <p className="text-xs font-medium uppercase tracking-[.2em] theme-accent-text">
-        {project.category || "Project"}
-      </p>
+      <a
+        href="/project"
+        className="mt-3 inline-flex items-center justify-center rounded-full border theme-border bg-(--tertier-soft) px-6 py-2.5 text-sm font-medium text-(--tertier) shadow-lg transition hover:-translate-y-1 hover:scale-105 hover:text-(--border) theme-action-hover"
+        title="View all certificates"
+      >
+        <b>Back</b>
+      </a>
       <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tighter sm:text-6xl">
           {title}
@@ -67,7 +71,7 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
 
       {images.length > 0 && (
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {images.slice(0, 4).map((image, index) =>
+          {images.slice(0, 5).map((image, index) =>
             image.image_url ? (
               <ProjectImage
                 key={`${project.id}-image-${index}`}

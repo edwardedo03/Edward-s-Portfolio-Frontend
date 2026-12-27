@@ -7,17 +7,13 @@ import { formatProjectDate, getProjectImages } from "@/lib/portfolio-content";
 export default function PortfolioPage() {
   return (
     <ThemeShell currentPage="Projects">
-      <section className="mx-auto max-w-6xl px-6 pb-20 pt-10 sm:px-10 sm:pb-28">
-        <p className="text-xs font-medium uppercase tracking-[.2em] theme-accent-text">
-          Kumpulan karya
-        </p>
-        <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h1 className="text-4xl font-semibold tracking-[-.05em] sm:text-6xl">
-            Project & portfolio
+      <section className="mx-auto max-w-6xl px-6 pb-20 pt-5 sm:px-10 sm:pb-28">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <h1 className="text-4xl font-semibold tracking-tighter sm:text-6xl">
+            Projects
           </h1>
-          <p className="max-w-md text-sm leading-6 theme-muted">
-            Pilih project untuk melihat detail, proses, dan dokumentasi
-            karyanya.
+          <p className="max-w-md text-sm leading-6 theme-muted mr-2">
+            Projects i've worked on.
           </p>
         </div>
         <Suspense
@@ -46,6 +42,7 @@ function ProjectListMessage({ children }: { children: ReactNode }) {
 async function ProjectCards() {
   let projects: Awaited<ReturnType<typeof getProjects>>;
 
+  // checker ada atau ngga, error atau ngga
   try {
     projects = await getProjects();
   } catch (error) {
@@ -73,12 +70,12 @@ async function ProjectCards() {
           <Link
             key={project.id ?? `project-${index}`}
             href={`/project/detail-project?id=${encodeURIComponent(String(project.id))}`}
-            className="group overflow-hidden rounded-2xl border theme-border theme-surface transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+            className={`group overflow-hidden rounded-2xl shadow-lg theme-surface transition duration-300 hover:-translate-y-1 hover:shadow-none`}
           >
             <div
               role="img"
               aria-label={`Foto utama ${title}`}
-              className="relative flex aspect-[4/3] items-end overflow-hidden theme-soft p-5"
+              className="relative flex aspect-4/3 items-end overflow-hidden theme-soft p-5"
               style={{
                 backgroundImage: images[0]?.image_url
                   ? `linear-gradient(180deg, transparent 42%, rgb(20 24 18 / 42%)), url("${images[0].image_url}")`
@@ -87,37 +84,41 @@ async function ProjectCards() {
                 backgroundPosition: "center",
               }}
             >
-              <span className="text-xs font-medium uppercase tracking-[.16em] text-white/90">
-                Project {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="absolute right-5 top-5 rounded-full bg-white/80 px-3 py-1 text-[10px] font-medium text-[#3f4935] backdrop-blur">
+              <div className="pointer-events-none absolute inset-0 bg-black/0 transition duration-300 group-hover:bg-black/45" />
+              <span className="absolute left-3 bottom-3 rounded-full bg-(--tertier-soft) px-3 py-2 text-[10px] font-semibold text-(--tertier) backdrop-blur opacity-0 transition duration-300 group-hover:opacity-100 tracking-wider">
                 {project.category || "Category"}
               </span>
             </div>
             <div className="p-5">
-              <div className="flex items-start justify-between gap-4">
-                <h2 className="text-lg font-medium tracking-tight">{title}</h2>
-                <span className="theme-accent-text transition-transform group-hover:translate-x-1">
-                  ↗
-                </span>
-              </div>
+              <h2 className="text-lg font-bold tracking-tight line-clamp-1">
+                {title}
+              </h2>
               <p className="mt-2 line-clamp-2 text-sm leading-6 theme-muted">
                 {project.description || "Project description"}
               </p>
-              <div className="mt-5 flex items-center gap-2 border-t theme-border pt-4 text-[10px] font-medium uppercase tracking-[.1em] theme-subtle">
+              <div className="mt-4 flex items-center gap-2 border-t theme-border pt-4 text-[10px] font-medium uppercase tracking-widest theme-subtle">
                 {projectStart || projectEnd ? (
                   <>
                     <span className="h-2 w-2 shrink-0 rounded-full theme-accent" />
-                    <span>{projectStart || projectEnd}</span>
+                    <span className="theme-muted">
+                      {projectStart || projectEnd}
+                    </span>
                     {projectStart && projectEnd && (
                       <>
-                        <span aria-hidden="true" className="h-px w-4 theme-accent" />
-                        <span className="h-2 w-2 shrink-0 rounded-full border theme-border theme-surface" />
-                        <span>{projectEnd}</span>
+                        <span // garis
+                          aria-hidden="true"
+                          className="h-px w-4 theme-accent"
+                        />
+                        <span className="h-2 w-2 shrink-0 rounded-full theme-accent" />
+                        {/* bulet */}
+                        <span className="theme-muted">{projectEnd}</span>
+                        {/* text */}
                       </>
                     )}
                   </>
-                ) : "Date not provided"}
+                ) : (
+                  "Date not provided"
+                )}
               </div>
             </div>
           </Link>

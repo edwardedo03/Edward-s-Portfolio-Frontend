@@ -7,16 +7,13 @@ import { formatCertificateDate } from "@/lib/portfolio-content";
 export default function CertificatesPage() {
   return (
     <ThemeShell currentPage="Certificates">
-      <section className="mx-auto max-w-6xl px-6 pb-20 pt-10 sm:px-10 sm:pb-28">
-        <p className="text-xs font-medium uppercase tracking-[.2em] theme-accent-text">
-          Pembelajaran & pencapaian
-        </p>
-        <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <section className="mx-auto max-w-6xl px-6 pb-20 pt-5 sm:px-10 sm:pb-28">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h1 className="text-4xl font-semibold tracking-[-.05em] sm:text-6xl">
-            Sertifikat
+            Sertificates
           </h1>
-          <p className="max-w-md text-sm leading-6 theme-muted">
-            Daftar sertifikat dan pelatihan yang telah saya selesaikan.
+          <p className="max-w-md text-sm leading-6 theme-muted mr-2">
+            Courses and competition I&apos;ve completed.
           </p>
         </div>
         <Suspense
@@ -94,13 +91,18 @@ async function CertificateCards() {
                   {certificate.category}
                 </span>
               ) : !certificate.image_url ? (
-                <span className="text-xs theme-subtle">Certificate image unavailable</span>
+                <span className="text-xs theme-subtle">
+                  Certificate image unavailable
+                </span>
               ) : null}
             </div>
             <div className="p-5">
               <div className="flex items-start justify-between gap-4">
                 <h2 className="text-lg font-medium tracking-tight">{title}</h2>
-                <span aria-hidden="true" className="theme-accent-text transition-transform group-hover:translate-x-1">
+                <span
+                  aria-hidden="true"
+                  className="theme-accent-text transition-transform group-hover:translate-x-1"
+                >
                   ↗
                 </span>
               </div>

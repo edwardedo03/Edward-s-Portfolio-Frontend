@@ -602,14 +602,14 @@ export default function Home() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl line-clamp-1">
                           {project.project_name}
                         </h3>
                         <span className="rounded-full border theme-border px-3 py-1 text-xs theme-accent-text">
                           {project.category || "Category"}
                         </span>
                       </div>
-                      <div className="mt-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[.12em] theme-subtle">
+                      <div className="mt-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider theme-subtle">
                         {projectStart || projectEnd ? (
                           <>
                             <span className="h-2 w-2 shrink-0 rounded-full theme-accent" />
@@ -620,7 +620,7 @@ export default function Home() {
                                   aria-hidden="true"
                                   className="h-px w-8 theme-accent"
                                 />
-                                <span className="h-2 w-2 shrink-0 rounded-full border theme-border theme-surface" />
+                                <span className="h-2 w-2 shrink-0 rounded-full theme-accent" />
                                 <span>{projectEnd}</span>
                               </>
                             )}
@@ -629,7 +629,7 @@ export default function Home() {
                           "No date"
                         )}
                       </div>
-                      <p className="mt-4 max-w-2xl text-sm leading-7 theme-muted text-justify">
+                      <p className="mt-4 max-w-2xl text-sm leading-7 theme-muted text-justify line-clamp-6">
                         {project.description || "No description yet"}
                       </p>
                       <div className="flex gap-4">
@@ -677,14 +677,14 @@ export default function Home() {
         <div ref={certificatesStickyRef}>
           <div
             ref={certificatesContentRef}
-            className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-24 md:grid md:h-full md:w-full md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:grid-rows-1 md:items-center md:gap-10"
+            className="mx-auto max-w-6xl py-20  sm:py-24 md:grid md:h-full md:w-full md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:grid-rows-1 md:items-center md:gap-10"
           >
             <div className="flex flex-col items-start justify-center gap-3 md:h-full">
               <p className="text-xs uppercase theme-accent-text">
                 Certificates
               </p>
               <h2 className="text-3xl font-semibold tracking-[-.04em] sm:text-4xl">
-                Recent Certifications
+                Certifications
               </h2>
               <p className="max-w-md text-sm leading-6 theme-muted">
                 A few courses and credentials I&apos;ve completed.
@@ -754,22 +754,31 @@ export default function Home() {
                               </span>
                             )}
                           </div>
-                          <p className="mt-3 text-xs font-medium uppercase tracking-[.12em] theme-subtle">
-                            {formatCertificateDate(certificate.date_obtained) ||
-                              "No Date"}
-                          </p>
-                          <p className="mt-4 text-sm leading-7 theme-muted">
-                            {certificate.certificate_authority ||
-                              "Certificate authority"}
-                          </p>
+                          <div className="mt-2 flex flex-row justify-start items-center gap-2">
+                            <p className="text-sm font-semibold leading-7 theme-muted">
+                              {certificate.certificate_authority ||
+                                "Certificate authority"}
+                            </p>
+                            <span
+                              aria-hidden="true"
+                              className="h-px w-4 theme-accent"
+                            />
+                            <p className="text-xs uppercase tracking-wider theme-muted font-semibold">
+                              {formatCertificateDate(
+                                certificate.date_obtained,
+                              ) || null}
+                            </p>
+                          </div>
                           {certificate.credential_url ? (
                             <a
                               href={certificate.credential_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="mt-6 inline-flex items-center gap-2 rounded-xl border theme-border px-4 py-2.5 text-sm font-medium theme-foreground transition hover:-translate-y-1"
+                              className="mt-2 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 transition hover:-translate-y-1 shadow-lg theme-action-hover text-(--action) hover:text-(--soft)"
                             >
-                              View credential
+                              <p className="text-xs font-semibold">
+                                View credential
+                              </p>
                             </a>
                           ) : null}
                         </div>

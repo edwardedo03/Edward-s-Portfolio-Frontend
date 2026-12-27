@@ -83,6 +83,7 @@ export function formatCertificateDate(value: string | null): string {
   if (Number.isNaN(date.getTime())) return value;
 
   return new Intl.DateTimeFormat("en-US", {
+    day: "numeric",
     month: "short",
     year: "numeric",
   }).format(date);

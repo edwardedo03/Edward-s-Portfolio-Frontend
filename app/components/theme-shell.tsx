@@ -67,7 +67,7 @@ export default function ThemeShell({ currentPage, children }: ThemeShellProps) {
               isDarkTheme ? "Aktifkan tema terang" : "Aktifkan tema gelap"
             }
             aria-pressed={isDarkTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-full border theme-border theme-toggle transition hover:scale-105"
+            className="flex h-10 w-10 items-center justify-center rounded-full border theme-border theme-toggle transition hover:scale-105 cursor-pointer"
             title={isDarkTheme ? "Light Mode" : "Dark Mode"}
           >
             <span aria-hidden="true">{isDarkTheme ? "☀" : "☾"}</span>

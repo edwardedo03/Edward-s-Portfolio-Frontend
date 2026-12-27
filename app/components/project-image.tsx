@@ -43,7 +43,7 @@ export default function ProjectImage({
         type="button"
         aria-label={`Perbesar gambar: ${alt}`}
         onClick={() => setIsOpen(true)}
-        className={`group relative block w-full overflow-hidden text-left hover:opacity-75 cursor-pointer ${className}`}
+        className={`group relative block w-full overflow-hidden text-left hover:opacity-45 cursor-pointer ${className}`}
         style={{
           backgroundImage: `url("${imageUrl}")`,
           backgroundPosition: "center",
