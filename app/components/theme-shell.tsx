@@ -34,9 +34,19 @@ export default function ThemeShell({ currentPage, children }: ThemeShellProps) {
   return (
     <main
       data-theme={isDarkTheme ? "dark" : "light"}
-      className="theme-page min-h-screen"
+      className="theme-page relative isolate min-h-screen"
     >
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6 sm:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[.12] [background-image:linear-gradient(#aab49a_1px,transparent_1px),linear-gradient(90deg,#aab49a_1px,transparent_1px)] [background-size:32px_32px] hero-grid"
+        style={{
+          maskImage: `linear-gradient(to right, black 0%, black 5%, transparent 15%, transparent 85%, black 95%, black 100%), linear-gradient(to bottom, black 0%, black 20%, transparent 25%, transparent 85%, black 95%, black 100%)`,
+          maskComposite: "add",
+          WebkitMaskImage: `linear-gradient(to right, black 0%, black 10%, transparent 15%, transparent 85%, black 90%, black 100%), linear-gradient(to bottom, black 0%, black 15%, transparent 20%, transparent 85%, black 90%, black 100%)`,
+          WebkitMaskComposite: "source-over",
+        }}
+      />
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6 sm:px-10">
         <Link
           href="/"
           className="shrink-0 text-lg font-semibold tracking-tight"
@@ -74,7 +84,7 @@ export default function ThemeShell({ currentPage, children }: ThemeShellProps) {
           </button>
         </div>
       </header>
-      {children}
+      <div className="relative z-10">{children}</div>
     </main>
   );
 }

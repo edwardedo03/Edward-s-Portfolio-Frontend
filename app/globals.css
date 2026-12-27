@@ -127,6 +127,18 @@
 .theme-action-hover:hover {
   background-color: color-mix(in srgb, var(--action) 82%, var(--accent));
 }
+
+[data-theme="dark"] .project-github-link {
+  background-color: #1f2135;
+}
+
+[data-theme="dark"] .project-github-link:hover {
+  background-color: color-mix(in srgb, var(--action) 82%, var(--accent));
+}
+
+[data-theme="light"] .project-github-link:hover {
+  background-color: #1f2135;
+}
 .theme-surface {
   background-color: var(--surface);
 }

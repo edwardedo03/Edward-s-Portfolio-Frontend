@@ -43,7 +43,7 @@ export default function ProjectImage({
         type="button"
         aria-label={`Perbesar gambar: ${alt}`}
         onClick={() => setIsOpen(true)}
-        className={`group relative block w-full overflow-hidden text-left hover:opacity-45 cursor-pointer ${className}`}
+        className={`group relative block w-full overflow-hidden text-left hover:opacity-45 cursor-pointer transition duration-300 ${className}`}
         style={{
           backgroundImage: `url("${imageUrl}")`,
           backgroundPosition: "center",
@@ -82,10 +82,6 @@ export default function ProjectImage({
                 alt={alt}
                 className="max-h-[78vh] max-w-[92vw] rounded-3xl object-contain shadow-2xl"
               />
-              <p className="max-w-full text-right text-sm text-white/80">
-                {alt}
-              </p>
-              {/* ini text nama imagenya */}
             </div>
           </div>,
           document.body,

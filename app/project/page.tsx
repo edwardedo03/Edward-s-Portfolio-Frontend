@@ -47,13 +47,13 @@ async function ProjectCards() {
     projects = await getProjects();
   } catch (error) {
     console.error("Failed to fetch projects:", error);
-    return <ProjectListMessage>Project belum dapat dimuat.</ProjectListMessage>;
+    return <ProjectListMessage>Projects can't load.</ProjectListMessage>;
   }
 
   if (projects.length === 0) {
     return (
       <ProjectListMessage>
-        Belum ada project untuk ditampilkan.
+        There are no projects yet to show.
       </ProjectListMessage>
     );
   }

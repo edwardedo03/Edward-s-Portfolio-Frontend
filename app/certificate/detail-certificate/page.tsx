@@ -58,83 +58,81 @@ async function CertificateDetails({
   const obtainedDate = formatCertificateDate(certificate.date_obtained);
 
   return (
-    <article className="mx-auto max-w-5xl px-6 pb-20 pt-8 sm:px-10 sm:pb-28">
-      <p className="text-xs font-medium uppercase tracking-[.2em] theme-accent-text">
-        Sertifikat & pencapaian
-      </p>
-      <div className="mt-4 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-[-.05em] sm:text-6xl">
+    <article className="mx-auto max-w-5xl px-6 pb-20 sm:px-10 sm:pb-28">
+      <a
+        href="/certificate"
+        className="mt-3 inline-flex items-center justify-center rounded-full border theme-border bg-(--tertier-soft) px-6 py-2.5 text-sm font-medium text-(--tertier) shadow-lg transition hover:-translate-y-1 hover:scale-105 hover:text-(--border) theme-action-hover"
+        title="View all certificates"
+      >
+        <b>Back</b>
+      </a>
+      <div className="mt-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <h1 className="line-clamp-2 max-w-3xl text-4xl font-semibold tracking-tighter sm:text-6xl">
           {title}
         </h1>
-        <p className="shrink-0 text-sm theme-muted">{obtainedDate}</p>
+        {certificate.category && (
+          <p className="shrink-0 rounded-full border border-[#82916b] bg-[#82916b]/30 px-4 py-2 text-md font-semibold theme-accent-text">
+            {certificate.category}
+          </p>
+        )}
       </div>
 
       {certificate.image_url ? (
         <ProjectImage
           imageUrl={certificate.image_url}
           alt={`Foto sertifikat ${title}`}
-          className="mt-10 aspect-[16/9] rounded-2xl theme-soft p-5"
-        >
-          <span className="rounded-full bg-black/25 px-3 py-1.5 text-xs text-white backdrop-blur">
-            Klik untuk memperbesar
-          </span>
-        </ProjectImage>
+          className="mt-10 aspect-video rounded-2xl theme-soft p-5 shadow-lg"
+        />
       ) : (
-        <div className="mt-10 flex aspect-[16/9] items-center justify-center rounded-2xl theme-soft text-sm theme-subtle">
+        <div className="mt-10 flex aspect-video items-center justify-center rounded-2xl theme-soft text-sm theme-subtle shadow-lg">
           Certificate image unavailable
         </div>
       )}
 
-      <div className="mt-10 grid gap-8 border-t theme-border pt-8 md:grid-cols-[.65fr_1.35fr]">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[.16em] theme-subtle">
-            Informasi sertifikat
-          </p>
-          <dl className="mt-4 space-y-4 text-sm">
-            <div>
-              <dt className="theme-subtle">Penyelenggara</dt>
-              <dd className="mt-1 font-medium">
-                {certificate.certificate_authority || "Not provided"}
-              </dd>
-            </div>
-            <div>
-              <dt className="theme-subtle">Kategori</dt>
-              <dd className="mt-1 font-medium">
-                {certificate.category || "Not provided"}
-              </dd>
-            </div>
-            <div>
-              <dt className="theme-subtle">Tanggal diperoleh</dt>
-              <dd className="mt-1 font-medium">{obtainedDate}</dd>
-            </div>
-          </dl>
-
-          {certificate.credential_url && (
-            <a
-              href={certificate.credential_url}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full theme-action px-4 py-2.5 text-sm font-medium"
-            >
-              Lihat credential <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
-        <div>
-          <h2 className="text-xl font-medium tracking-tight">Sertifikat</h2>
-          <p className="mt-4 text-base leading-8 theme-muted">
-            Sertifikat ini diberikan oleh{" "}
-            {certificate.certificate_authority || "penyelenggara"}
-            {certificate.category
-              ? ` untuk bidang ${certificate.category}.`
-              : "."}
-          </p>
-          <Link
-            href="/certificate"
-            className="mt-7 inline-flex items-center gap-2 text-sm font-medium theme-accent-text"
-          >
-            ← Kembali ke semua sertifikat
-          </Link>
+      <div className="mt-10 border-t theme-border pt-8">
+        <p className="mb-4 text-2xl font-bold uppercase sm:text-4xl">
+          About Certificate
+        </p>
+        <div className="gap-4 md:flex md:flex-row">
+          <div className="flex-2">
+            <p className="mt-1 text-sm font-semibold tracking-wider theme-muted">
+              {obtainedDate || "Date not provided"}
+            </p>
+            <dl className="mt-4 space-y-4 text-sm">
+              <div>
+                <dt className="theme-subtle">Organizer</dt>
+                <dd className="mt-1 font-medium">
+                  {certificate.certificate_authority || "Not provided"}
+                </dd>
+              </div>
+              <div>
+                <dt className="theme-subtle">Category</dt>
+                <dd className="mt-1 font-medium">
+                  {certificate.category || "Not provided"}
+                </dd>
+              </div>
+            </dl>
+            {certificate.credential_url && (
+              <a
+                href={certificate.credential_url}
+                target="_blank"
+                rel="noreferrer"
+                className={`mt-6 inline-flex items-end gap-2 rounded-xl px-4 py-2 transition theme-border theme-action-hover hover:-translate-y-1 text-(--action) hover:text-(--soft) shadow-lg`}
+              >
+                <p className="text-sm font-semibold">See Credential</p>
+              </a>
+            )}
+          </div>
+          <div className="flex-4">
+            <h2 className="text-2xl font-bold">Description</h2>
+            <p className="mt-4 text-base leading-8 text-justify theme-muted">
+              This certificate given by{" "}
+              {certificate.certificate_authority || "organizer"}
+              {certificate.category
+                ? ` for ${certificate.category} field.`
+                : "."}
+            </p>
+          </div>
         </div>
       </div>
     </article>
