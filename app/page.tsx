@@ -253,13 +253,22 @@ export default function Home() {
           aria-label="Navigasi utama"
           className="hidden items-center gap-6 text-md theme-muted transition-colors duration-300 sm:flex"
         >
-          <a className="transition theme-hover" href="#tentang">
+          <a
+            className="transition theme-hover hover:-translate-y-0.5"
+            href="#tentang"
+          >
             About
           </a>
-          <a className="transition theme-hover" href="#proyek">
+          <a
+            className="transition theme-hover hover:-translate-y-0.5"
+            href="#proyek"
+          >
             Projects
           </a>
-          <Link className="transition theme-hover" href="/#sertifikat">
+          <Link
+            className="transition theme-hover hover:-translate-y-0.5"
+            href="/#sertifikat"
+          >
             Certificates
           </Link>
         </nav>
@@ -278,7 +287,7 @@ export default function Home() {
                 nextTheme ? "dark" : "light",
               );
             }}
-            className="ml-auto mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border theme-border theme-toggle transition hover:scale-105 sm:ml-0 cursor-pointer"
+            className="ml-auto mr-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full theme-toggle transition hover:scale-105 sm:ml-0 cursor-pointer shadow-lg hover:shadow-none"
             title={isDarkTheme ? "Light Mode" : "Dark Mode"}
           >
             {isDarkTheme ? (
@@ -315,7 +324,7 @@ export default function Home() {
           </button>
           <a
             href="#kontak"
-            className={`shrink-0 rounded-full border theme-border px-4 py-2 text-sm font-medium transition-all duration-300 theme-hover ${isNavbarFloating ? "theme-floating-cta" : ""}`}
+            className={`shrink-0 rounded-full border theme-border px-4 py-2 text-sm font-medium transition-all duration-300 theme-hover ${isNavbarFloating ? "theme-floating-cta" : ""} hover:-translate-y-1`}
           >
             Contact me
           </a>
@@ -677,7 +686,7 @@ export default function Home() {
         <div ref={certificatesStickyRef}>
           <div
             ref={certificatesContentRef}
-            className="mx-auto max-w-6xl py-20  sm:py-24 md:grid md:h-full md:w-full md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:grid-rows-1 md:items-center md:gap-10"
+            className="mx-auto max-w-6xl py-20 px-6 sm:px-10 sm:py-24 md:grid md:h-full md:w-full md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:grid-rows-1 md:items-center md:gap-10"
           >
             <div className="flex flex-col items-start justify-center gap-3 md:h-full">
               <p className="text-xs uppercase theme-accent-text">
@@ -806,7 +815,7 @@ export default function Home() {
           </div>
           <a
             href="mailto:edwardahhutauruk@gmail.com"
-            className="w-fit rounded-full theme-action px-5 py-3 text-sm font-medium transition theme-action-hover"
+            className="w-fit rounded-full theme-action px-5 py-3 text-sm font-medium transition duration-300 theme-action-hover"
           >
             <b>Send an email</b>
           </a>

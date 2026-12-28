@@ -71,7 +71,7 @@ async function CertificateDetails({
           {title}
         </h1>
         {certificate.category && (
-          <p className="shrink-0 rounded-full border border-[#82916b] bg-[#82916b]/30 px-4 py-2 text-md font-semibold theme-accent-text">
+          <p className="shrink-0 rounded-full border border-[#82916b] bg-[#82916b]/30 px-4 py-2 text-md font-semibold theme-accent-text w-fit">
             {certificate.category}
           </p>
         )}
@@ -93,7 +93,7 @@ async function CertificateDetails({
         <p className="mb-4 text-2xl font-bold uppercase sm:text-4xl">
           About Certificate
         </p>
-        <div className="gap-4 md:flex md:flex-row">
+        <div className="flex flex-col gap-5 md:gap-4 md:flex md:flex-row">
           <div className="flex-2">
             <p className="mt-1 text-sm font-semibold tracking-wider theme-muted">
               {obtainedDate || "Date not provided"}

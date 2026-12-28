@@ -38,13 +38,7 @@ export default function ThemeShell({ currentPage, children }: ThemeShellProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-[.12] [background-image:linear-gradient(#aab49a_1px,transparent_1px),linear-gradient(90deg,#aab49a_1px,transparent_1px)] [background-size:32px_32px] hero-grid"
-        style={{
-          maskImage: `linear-gradient(to right, black 0%, black 5%, transparent 15%, transparent 85%, black 95%, black 100%), linear-gradient(to bottom, black 0%, black 20%, transparent 25%, transparent 85%, black 95%, black 100%)`,
-          maskComposite: "add",
-          WebkitMaskImage: `linear-gradient(to right, black 0%, black 10%, transparent 15%, transparent 85%, black 90%, black 100%), linear-gradient(to bottom, black 0%, black 15%, transparent 20%, transparent 85%, black 90%, black 100%)`,
-          WebkitMaskComposite: "source-over",
-        }}
+        className="pointer-events-none absolute inset-0 z-0 opacity-[.12] [background-image:linear-gradient(#aab49a_1px,transparent_1px),linear-gradient(90deg,#aab49a_1px,transparent_1px)] [background-size:32px_32px]"
       />
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6 sm:px-10">
         <Link
@@ -61,7 +55,7 @@ export default function ThemeShell({ currentPage, children }: ThemeShellProps) {
                 <Link
                   key={nav.name}
                   href={nav.href}
-                  className={`transition theme-hover ${
+                  className={`transition theme-hover hover:-translate-y-0.5 ${
                     currentPage === nav.name ? "font-semibold" : ""
                   }`}
                 >
@@ -77,7 +71,7 @@ export default function ThemeShell({ currentPage, children }: ThemeShellProps) {
               isDarkTheme ? "Aktifkan tema terang" : "Aktifkan tema gelap"
             }
             aria-pressed={isDarkTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-full border theme-border theme-toggle transition hover:scale-105 cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full shadow-lg hover:shadow-none theme-toggle transition hover:scale-105 cursor-pointer"
             title={isDarkTheme ? "Light Mode" : "Dark Mode"}
           >
             <span aria-hidden="true">{isDarkTheme ? "☀" : "☾"}</span>

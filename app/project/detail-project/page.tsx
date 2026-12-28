@@ -65,7 +65,7 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tighter sm:text-6xl line-clamp-2">
           {title}
         </h1>
-        <p className="shrink-0 text-md border border-[#82916b] rounded-full px-4 py-2 bg-[#82916b]/30 font-semibold theme-accent-text">
+        <p className="shrink-0 text-md border border-[#82916b] rounded-full px-4 py-2 bg-[#82916b]/30 font-semibold theme-accent-text w-fit">
           {category || null}
         </p>
       </div>
@@ -91,7 +91,7 @@ async function ProjectDetail({ searchParams }: ProjectDetailPageProps) {
         <p className="text-2xl sm:text-4xl font-bold uppercase mb-4">
           About Project
         </p>
-        <div className="md:flex md:flex-row gap-4">
+        <div className="flex flex-col gap-5 md:flex md:flex-row md:gap-4">
           <div className="flex-2">
             <p className="mt-1 text-sm theme-muted font-semibold tracking-wider">
               {period || null}
